@@ -1,0 +1,48 @@
+Questões sobre Ferramentas de Monitoramento de Sistema
+Comparação de Finalidade e Acesso: Qual a principal diferença na finalidade e na forma de acesso entre o Monitor de Atividade e o top? Como o Gerenciador de Tarefas se alinha com essa distinção?
+O Monitor de Atividade no macOS tem como finalidade oferecer uma interface gráfica intuitiva para visualizar recursos do sistema, enquanto o top no Linux é baseado em linha de comando e foca em fornecer dados em tempo real sobre processos e uso de recursos. Já o Gerenciador de Tarefas do Windows se alinha mais ao Monitor de Atividade por também ser gráfico e de fácil acesso, embora possua uma interface simplificada e voltada para usuários que não necessitam de comandos diretos no terminal.
+
+
+
+
+
+
+Monitoramento de CPU: Como você usaria cada uma das três ferramentas para identificar qual processo está consumindo a maior parte da CPU em tempo real? Descreva os passos básicos para cada sistema operacional.
+No Windows você abre o Gerenciador de Tarefas com Ctrl + Shift + Esc, vai na aba Processos e clica no título da coluna CPU para ordenar e ver no topo o processo que mais consome; no Linux abre o terminal e usa o comando top, observando a coluna %CPU e pressionando P para ordenar, ou, se preferir, usa htop que já mostra em cores e permite navegar com as setas; no macOS abre o Spotlight, digita Monitor de Atividade, seleciona a aba CPU e clica em % CPU para deixar em ordem e identificar o processo que está usando mais processamento em tempo real.
+
+
+Análise de Memória: O Monitor de Atividade e o Gerenciador de Tarefas apresentam detalhes sobre o uso de memória (como memória física e swap). Como o top em Linux exibe essa informação e quais métricas de memória são mais relevantes para entender o consumo de um processo?
+Na análise de memória, o Monitor de Atividade e o Gerenciador de Tarefas mostram informações claras sobre memória física, virtual e swap, enquanto o top apresenta métricas como Mem (uso de memória física) e Swap (memória de troca). Para entender o consumo de um processo, as métricas mais relevantes são o RES (resident set size – memória física usada) e o %MEM (percentual de memória consumida), que ajudam a identificar processos que estão consumindo recursos em excesso.
+
+
+Processos e PIDs: Explique a importância do PID (ID do Processo) e como ele é exibido em cada uma das ferramentas. Como você usaria o PID para encerrar um processo que não responde em cada sistema operacional?
+O PID (Process ID) é essencial porque identifica unicamente cada processo em execução no sistema. No Monitor de Atividade e no Gerenciador de Tarefas, o PID aparece em colunas específicas da listagem de processos, e no top também é exibido de forma destacada. Para encerrar processos travados, o usuário pode usar o botão “Forçar Encerrar” no macOS, o “Finalizar Tarefa” no Windows, ou o comando kill \[PID] no Linux, garantindo que o processo específico seja terminado.
+
+
+Diferença na Interface: Descreva as principais diferenças na interface do usuário (UI) entre as três ferramentas. Qual delas é mais orientada a comandos de texto e qual é mais visual?
+As três ferramentas têm interfaces bem diferentes. No Windows, o Gerenciador de Tarefas é totalmente visual, com janelas, abas, gráficos de uso de CPU e memória, e colunas clicáveis para ordenar processos, sem necessidade de digitar comandos. No Linux, o top é orientado a comandos de texto, exibindo uma lista em tempo real de processos e porcentagens de CPU/memória, controlada pelo teclado; já o htop é mais visual dentro do terminal, com cores, barras de uso e navegação com setas, mas ainda baseado em texto. No macOS, o Monitor de Atividade é completamente gráfico, com janelas, abas, gráficos de barras e visualização detalhada de cada processo, parecido com o Gerenciador de Tarefas do Windows. Em resumo, Windows e macOS são mais visuais, enquanto o top no Linux é baseado em texto, com o htop sendo um meio-termo visual dentro do terminal.
+
+
+Monitoramento de Rede: Como o Monitor de Atividade e o Gerenciador de Tarefas permitem inspecionar o tráfego de rede de diferentes aplicativos? Qual comando ou técnica similar é usada no Linux para obter informações detalhadas sobre a atividade de rede de processos?
+Quanto ao monitoramento de rede, tanto o Monitor de Atividade quanto o Gerenciador de Tarefas possuem abas que mostram o tráfego de rede por aplicativo, exibindo dados de envio e recebimento. Já no Linux, o top não oferece essa funcionalidade diretamente, sendo necessário usar ferramentas adicionais como iftop, nethogs ou comandos como netstat e ss para inspecionar conexões e tráfego detalhado por processo.
+
+
+
+
+
+
+Análise de Disco: O Monitor de Atividade e o Gerenciador de Tarefas possuem abas ou seções dedicadas para monitorar a atividade do disco (leitura/escrita). Qual a importância de monitorar o disco e como o top (ou uma ferramenta complementar do Linux) pode ser usado para obter essa mesma informação?
+Na análise de disco, tanto o Monitor de Atividade quanto o Gerenciador de Tarefas possuem seções que mostram leitura e escrita em disco, permitindo identificar processos que podem estar degradando o desempenho do sistema. Esse monitoramento é importante porque acessos intensos ao disco podem causar lentidão geral. No Linux, o top não fornece métricas detalhadas de disco, sendo mais comum usar ferramentas complementares como iotop ou iostat para obter informações em tempo real sobre atividades de leitura e gravação.
+
+
+Hierarquia de Processos: Em que medida o Monitor de Atividade e o Gerenciador de Tarefas são capazes de exibir a hierarquia de processos (processos pais e filhos)? E como o top pode ser configurado ou complementado com outro comando para mostrar essa hierarquia?
+No Windows, o Gerenciador de Tarefas permite ver a hierarquia de processos de forma limitada: na aba Processos, alguns processos filhos aparecem “aninhados” sob seus processos pais, mas nem sempre é detalhado. Já no macOS, o Monitor de Atividade não exibe a hierarquia de processos diretamente; ele mostra apenas a lista de processos com uso de CPU, memória e outros recursos.
+No Linux, o top por padrão mostra apenas uma lista plana de processos, sem indicar relações de pai e filho. Para visualizar a hierarquia, você pode usar o comando pstree, que exibe os processos em formato de árvore, mostrando claramente quais são os pais e quais são os filhos. Alternativamente, algumas versões de top permitem pressionar V para ativar a visualização em árvore.
+Em resumo: Windows tem hierarquia parcial, macOS não mostra hierarquia, e Linux precisa de pstree ou configuração especial do top para exibir processos em árvore.
+
+
+
+
+Uso em Servidores vs. Desktops: Qual das três ferramentas é mais adequada para monitoramento em ambientes de servidor (especialmente sem interface gráfica)? Justifique sua resposta, explicando como as características de cada uma se encaixam melhor em cenários de servidor ou de desktop.
+Em ambientes de servidor, a ferramenta mais adequada é o top (ou variações como htop), já que esses sistemas muitas vezes não têm interface gráfica e exigem comandos leves e diretos pelo terminal. Já em desktops, tanto o Monitor de Atividade quanto o Gerenciador de Tarefas são mais apropriados, pois oferecem interfaces gráficas amigáveis que facilitam o acompanhamento de processos e recursos para usuários comuns, sem a necessidade de conhecimento avançado em linha de comando.
+

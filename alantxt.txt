@@ -1,0 +1,63 @@
+Qual a diferença entre programa e processo?
+Programa é o conjunto de instruções e dados armazenados em um arquivo, algo estático que fica no disco, como o executável de um navegador antes de ser aberto. Processo é a execução desse programa: quando o sistema operacional carrega o código para a memória, cria estruturas de controle, aloca recursos e a CPU começa a executar as instruções. Um mesmo programa pode originar vários processos ao mesmo tempo, cada um com seu próprio espaço de memória e estado de execução.
+
+
+Quais são os estados de um processo e quando ocorrem as transições?
+Um processo em um sistema operacional pode estar em diferentes estados: novo (quando está sendo criado), pronto (aguardando na fila para ser executado), em execução (quando o processador está de fato executando suas instruções), bloqueado/esperando (quando aguarda algum evento externo, como entrada/saída), e terminado (quando finaliza sua execução). As transições entre esses estados ocorrem quando o processo é escalonado para a CPU, quando precisa aguardar um recurso, quando o recurso é liberado ou quando encerra sua execução.
+
+
+O que contém um Process Control Block (PCB)?
+Um Process Control Block (PCB) é a estrutura que o sistema operacional utiliza para armazenar todas as informações referentes a um processo em execução. Dentro dele estão contidos dados como a identificação do processo, seu estado atual (se está em execução, pronto ou bloqueado), o contador de programa que indica qual será a próxima instrução a ser executada, os registradores da CPU que o processo utiliza, informações sobre a memória que lhe foi atribuída, dados de escalonamento que permitem ao sistema decidir a ordem de execução e também informações relacionadas a arquivos abertos e dispositivos em uso.
+
+
+O que acontece com os recursos de um processo quando ele termina?
+Quando um processo termina, o sistema operacional libera automaticamente tudo que ele estava usando: a memória ocupada (código, pilha, heap), os registradores da CPU, os arquivos abertos e descritores de entrada/saída, fechando conexões e removendo locks, e também apaga as estruturas de controle internas como o bloco de controle de processo; se houver processos filhos em sistemas Unix, eles são adotados pelo processo pai padrão. Assim todos os recursos voltam a ficar disponíveis para outros processos, evitando vazamentos.
+
+
+Qual a diferença entre fork() e exec() no UNIX?
+No UNIX, a chamada de sistema fork() cria um novo processo filho duplicando o processo pai, mantendo a mesma memória inicial, enquanto a exec() substitui o código em execução no processo por um novo programa, sem criar um processo adicional. Em resumo, fork() gera um novo processo, e exec() troca a imagem do processo atual por outro programa.
+
+
+Como funciona a hierarquia de processos em UNIX?
+No UNIX, a hierarquia de processos funciona como uma árvore, em que cada processo é criado por outro através da chamada fork(). O processo que cria é chamado de pai, e o novo processo criado é o filho. O processo filho pode executar uma nova tarefa por meio da chamada exec(). Essa estrutura tem como raiz o processo init (PID 1), que é o primeiro a ser iniciado pelo sistema e do qual todos os outros descendem. Quando um proces- so é finalizado, cabe ao processo pai coletar informações sobre sua execução através da chamada wait().
+
+
+
+
+Compare memória compartilhada e troca de mensagens (IPC).
+Na comunicação entre processos, a memória compartilhada e a troca de mensagens são duas abordagens distintas: na memória compartilhada o sistema operacional cria uma região de RAM acessível a vários processos, que podem ler e escrever diretamente nela, permitindo alta velocidade porque não há cópia de dados, mas exigindo mecanismos de sincronização como semáforos para evitar conflitos; já a troca de mensagens não compartilha espaço de endereçamento, os processos se comunicam enviando e recebendo mensagens por canais do sistema (como filas, pipes ou soquetes), o que é mais simples de sincronizar e mais seguro, pois cada processo mantém sua própria memória, porém envolve cópia de dados e geralmente tem desempenho menor.
+
+
+Cite exemplos de chamadas de sistema usadas em IPC.
+No contexto de comunicação entre processos (IPC), algumas chamadas de sistema usadas são: pipe(), que cria um canal unidirecional para troca de dados; shmget() e shmat(), para alocação e anexação de memória compartilhada; msgsnd() e msgrcv(), para envio e recebimento de mensagens em filas; e semget() e semop(), para operações de sincronização com semáforos
+
+
+Por que é importante que o sistema operacional faça gerenciamento de processos?
+É importante que o sistema operacional faça o gerenciamento de processos porque isso garante que os recursos da máquina sejam usados de forma organizada e eficiente. Se não houvesse esse gerenciamento, poderia haver disputas pelo uso da CPU, conflitos no acesso à memória, falhas de comunicação entre processos e até situações de deadlock. Com o gerenciamento adequado, o sistema assegura que todos os processos recebam tempo de execução justo, que a memória seja distribuída corretamente e que o funcionamento geral se mantenha estável e produtivo.
+
+
+Explique a diferença entre processos independentes e processos cooperativos.
+Processos independentes são aqueles que executam de forma totalmente isolada, sem trocar dados nem depender do estado de outros; cada um tem seu próprio espaço de memória e sua execução não afeta nem é afetada por outros processos, como um editor de texto e um jogo rodando ao mesmo tempo. Já processos cooperativos são projetados para interagir, compartilhando informações ou recursos e influenciando a execução uns dos outros, como um servidor web e seus processos de tratamento de requisições ou um conjunto de processos que usam memória compartilhada para trabalhar em paralelo.
+O que é um processo zumbi em UNIX/Linux?
+Um processo zumbi em UNIX/Linux é aquele que já terminou sua execução, mas ainda mantém uma entrada na tabela de processos, aguardando que o processo pai leia seu código de término por meio da chamada wait(). Ele não consome CPU nem memória significativa, mas ocupa um espaço na tabela de processos até que seja devidamente coletado pelo sistema.
+
+
+Explique a diferença entre chamadas bloqueantes e não bloqueantes em IPC.
+A diferença entre chamadas bloqueantes e não bloqueantes em IPC está no comportamento do processo enquanto aguarda uma operação de comunicação. Nas chamadas bloqueantes, o processo fica parado até que a operação termine, por exemplo, esperando a confirmação de que uma mensagem foi enviada ou recebida. Já nas chamadas não bloqueantes, o processo não precisa esperar, podendo continuar a executar outras tarefas mesmo que a comunicação ainda não tenha sido concluída. Isso torna as chamadas não bloqueantes mais ágeis em determinados contextos, embora também mais complexas de controlar.
+
+
+Qual a diferença entre processo pesado (process) e thread (processo leve)?
+Um processo é um programa em execução completo, com sua própria memória e recursos. Cada processo fica isolado: para conversar com outro processo precisa de mecanismos especiais, e criar ou alternar entre processos é mais “pesado” para o sistema.
+ Uma thread é como um “subprocesso” dentro de um processo. Várias threads de um mesmo processo usam a mesma memória e arquivos, mas cada uma tem sua própria sequência de passos. Elas são mais leves e rápidas de criar e trocar, porque já compartilham o ambiente do processo.
+Ou seja, processo é um programa inteiro rodando; thread é uma tarefa menor dentro dele, mais rápida e que divide recursos com as outras threads.
+
+
+
+
+Por que sistemas operacionais multiprogramados precisam de troca de contexto (context switch)?
+Sistemas operacionais multiprogramados precisam de troca de contexto (context switch) porque diversos processos compartilham a CPU. A troca de contexto salva o estado do processo atual (registradores, contador de programa, pilha) e carrega o estado de outro processo pronto para execução, garantindo que múltiplos programas progridam de forma concorrente e eficiente, mantendo a ilusão de paralelismo mesmo em processadores de núcleo único.
+
+
+Cite vantagens e desvantagens da comunicação via memória compartilhada.
+
+A diferença entre chamadas bloqueantes e não bloqueantes em IPC está no comportamento do processo enquanto aguarda uma operação de comunicação. Nas chamadas bloqueantes, o processo fica parado até que a operação termine, por exemplo, esperando a confirmação de que uma mensagem foi enviada ou recebida. Já nas chamadas não bloqueantes, o processo não precisa esperar, podendo continuar a executar outras tarefas mesmo que a comunicação ainda não tenha sido concluída. Isso torna as chamadas não bloqueantes mais ágeis em determinados contextos, embora também mais complexas de controlar.
